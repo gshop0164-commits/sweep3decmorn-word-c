@@ -67,6 +67,9 @@ function tickClock(run) {
 /** Validate and play a word. Returns true when the word was accepted. */
 export function playWord(run, raw) {
   tickClock(run);
+  if (run.finished) {
+    return reject(run, "Puzzle solved — press N for the next puzzle.");
+  }
   const word = raw.trim().toLowerCase();
   const puzzle = currentPuzzle(run);
   const current = run.chain[run.chain.length - 1];
